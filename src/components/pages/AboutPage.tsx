@@ -2,7 +2,6 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { GraduationCap, Heart, Sparkles } from 'lucide-react';
 import type { AboutData, BookPageMeta } from '@/types/portfolio';
 import { EditorialHeader } from './EditorialHeader';
 
@@ -11,10 +10,7 @@ export interface AboutPageProps {
   pageMeta: BookPageMeta;
 }
 
-/**
- * Clean Editorial SVG Pas Photo Placeholder (3×4 Portrait Ratio)
- * Rendered automatically when `about.pasPhoto.imageUrl` is `null`.
- */
+/** Clean 3×4 portrait SVG placeholder rendered when `pasPhoto.imageUrl` is `null`. */
 function PasPhotoPlaceholderSvg() {
   return (
     <svg
@@ -25,30 +21,22 @@ function PasPhotoPlaceholderSvg() {
       role="img"
       aria-label="Editorial portrait placeholder"
     >
-      <rect width="300" height="400" fill="#F4EDE0" />
+      <rect width="300" height="400" fill="#F4EDE0" fillOpacity="0.5" />
       <rect
-        x="12"
-        y="12"
-        width="276"
-        height="376"
-        stroke="#B08A4B"
-        strokeOpacity="0.45"
+        x="14"
+        y="14"
+        width="272"
+        height="372"
+        stroke="#856530"
+        strokeOpacity="0.38"
         strokeDasharray="3 3"
       />
-      <circle cx="150" cy="155" r="88" fill="#EADEC9" fillOpacity="0.7" />
-      <circle
-        cx="150"
-        cy="155"
-        r="96"
-        stroke="#6B2737"
-        strokeOpacity="0.22"
-        strokeWidth="1"
-      />
+      <circle cx="150" cy="155" r="84" fill="#E6D7BE" fillOpacity="0.55" />
       <path
-        d="M52 388C56 314 94 276 150 276C206 276 244 314 248 388H52Z"
+        d="M54 388C58 314 94 276 150 276C206 276 242 314 246 388H54Z"
         fill="#3D2F26"
       />
-      <path d="M124 277L150 334L176 277H124Z" fill="#FAF6EE" />
+      <path d="M124 277L150 334L176 277H124Z" fill="#FAF4E8" />
       <path
         d="M114 279L150 344L186 279"
         stroke="#B08A4B"
@@ -101,51 +89,47 @@ function PasPhotoPlaceholderSvg() {
 }
 
 /**
- * Page 2 (Left / Verso) — Chapter masthead, 3×4 archival Pas Photo mount & ripped paper note.
+ * Page 2 (Left / Verso) — Chapter heading, responsive 3×4 Pas Photo & italic note.
  */
 export function AboutLeftPage({ data, pageMeta }: AboutPageProps) {
   return (
-    <section aria-label={data.sectionTitle} className="space-y-5">
+    <section
+      aria-label={data.sectionTitle}
+      className="flex h-full flex-col justify-between gap-2"
+    >
       <EditorialHeader
         numeral={pageMeta.numeral}
         frenchSubtitle={data.frenchSubtitle}
         title={data.sectionTitle}
         description={data.headline}
-        rightBadge={data.pasPhoto.archiveCode}
       />
 
-      {/* Archival 3×4 Pas Photo Mount */}
-      <div className="relative mx-auto max-w-[230px] rounded-sm border border-ink/20 bg-parchment-50 p-3 shadow-polaroid">
-        <div className="mb-2 flex items-center justify-between font-mono text-[9px] uppercase tracking-widest text-ink-muted">
-          <span>{data.pasPhoto.archiveCode}</span>
-          <span>3×4 CM</span>
-        </div>
-
-        <div className="relative border border-ink/15 bg-parchment-100 p-1">
+      <figure className="mx-auto w-[var(--bk-photo)]">
+        <div className="relative border border-ink/20 p-1">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -left-0.5 -top-0.5 z-10 h-3 w-3 border-l-[2.5px] border-t-[2.5px] border-espresso"
+            className="pointer-events-none absolute -left-0.5 -top-0.5 h-2 w-2 border-l-2 border-t-2 border-espresso"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -right-0.5 -top-0.5 z-10 h-3 w-3 border-r-[2.5px] border-t-[2.5px] border-espresso"
+            className="pointer-events-none absolute -right-0.5 -top-0.5 h-2 w-2 border-r-2 border-t-2 border-espresso"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-0.5 -left-0.5 z-10 h-3 w-3 border-b-[2.5px] border-l-[2.5px] border-espresso"
+            className="pointer-events-none absolute -bottom-0.5 -left-0.5 h-2 w-2 border-b-2 border-l-2 border-espresso"
           />
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-0.5 -right-0.5 z-10 h-3 w-3 border-b-[2.5px] border-r-[2.5px] border-espresso"
+            className="pointer-events-none absolute -bottom-0.5 -right-0.5 h-2 w-2 border-b-2 border-r-2 border-espresso"
           />
 
-          <div className="relative aspect-[3/4] w-full overflow-hidden bg-parchment-100">
+          <div className="relative aspect-[3/4] w-full overflow-hidden">
             {data.pasPhoto.imageUrl ? (
               <Image
                 src={data.pasPhoto.imageUrl}
                 alt={data.pasPhoto.alt}
                 fill
-                sizes="230px"
+                sizes="170px"
                 className="object-cover"
               />
             ) : (
@@ -154,64 +138,39 @@ export function AboutLeftPage({ data, pageMeta }: AboutPageProps) {
           </div>
         </div>
 
-        <div className="mt-2.5 flex items-end justify-between gap-2">
-          <div className="min-w-0">
-            <p className="font-serif italic text-xs leading-tight text-ink">
-              {data.pasPhoto.caption}
-            </p>
-            {!data.pasPhoto.imageUrl && (
-              <p className="mt-0.5 font-sans text-[9px] text-ink-faint">
-                Set <code className="text-bordeaux">pasPhoto.imageUrl</code>
-              </p>
-            )}
-          </div>
-          <span className="-rotate-6 shrink-0 rounded-sm border border-bordeaux/60 px-1.5 py-0.5 font-mono text-[8px] font-semibold uppercase tracking-widest text-bordeaux">
-            {data.pasPhoto.stampText}
-          </span>
-        </div>
-      </div>
+        <figcaption className="mt-1 flex items-center justify-between gap-1 text-[length:var(--bk-meta)] text-ink-muted">
+          <span className="truncate font-serif italic">{data.pasPhoto.stampText}</span>
+        </figcaption>
+      </figure>
 
-      {/* Tactile Ripped Paper Note (card-ripped-paper-note.webp) */}
-      <div className="relative mx-auto max-w-[290px] -rotate-1 transition-transform duration-300 hover:rotate-0">
-        <div className="relative flex min-h-[168px] flex-col justify-between overflow-hidden rounded-sm px-7 pb-6 pt-9">
-          <Image
-            src={data.rippedNoteAssetPath}
-            alt="Taped ripped paper note"
-            fill
-            sizes="300px"
-            className="pointer-events-none select-none object-cover scale-x-[1.95] scale-y-[1.2] mix-blend-multiply"
-          />
-          <div className="relative z-10 space-y-1.5">
-            <p className="font-sans text-[9px] font-semibold uppercase tracking-[0.2em] text-bordeaux">
-              {data.handwrittenNote.title}
-            </p>
-            <p className="font-serif italic text-xs leading-relaxed text-ink xl:text-sm">
-              &ldquo;{data.handwrittenNote.body}&rdquo;
-            </p>
-          </div>
-          <p className="relative z-10 mt-2 text-right font-display text-xs font-semibold italic text-bordeaux">
-            {data.handwrittenNote.signature}
-          </p>
-        </div>
-      </div>
+      <blockquote className="mx-auto border-t border-ink/12 pt-1.5 text-center">
+        <p className="font-serif italic text-[length:var(--bk-sub)] leading-snug text-ink-soft">
+          &ldquo;{data.handwrittenNote.body}&rdquo;
+        </p>
+        <footer className="mt-0.5 font-display text-[length:var(--bk-meta)] italic text-bordeaux">
+          {data.handwrittenNote.signature}
+        </footer>
+      </blockquote>
     </section>
   );
 }
 
 /**
- * Page 2 (Right / Recto) — Narrative biography, personal details, education & interests.
+ * Page 2 (Right / Recto) — Drop-cap bio, concise profile details & interests.
  */
 export function AboutRightPage({ data }: Pick<AboutPageProps, 'data'>) {
   return (
-    <section aria-label="Biography and background" className="space-y-4">
-      {/* Narrative paragraphs with literary drop-cap */}
-      <div className="space-y-3 rounded-sm border border-ink/15 bg-parchment-50/75 p-4 shadow-sm">
-        {data.introParagraphs.map((paragraph, index) => (
+    <section
+      aria-label="Biography and background"
+      className="flex h-full flex-col justify-between gap-2.5"
+    >
+      <div className="space-y-2">
+        {data.introParagraphs.slice(0, 2).map((paragraph, index) => (
           <p
             key={index}
-            className={`font-sans text-xs leading-relaxed text-ink-soft xl:text-[13px] ${
+            className={`font-sans text-[length:var(--bk-body)] leading-snug text-ink-soft ${
               index === 0
-                ? 'first-letter:float-left first-letter:mr-2.5 first-letter:font-display first-letter:text-4xl first-letter:font-bold first-letter:leading-[0.85] first-letter:text-bordeaux'
+                ? 'first-letter:float-left first-letter:mr-1.5 first-letter:font-display first-letter:text-[length:var(--bk-dropcap)] first-letter:font-bold first-letter:leading-[0.86] first-letter:text-bordeaux'
                 : ''
             }`}
           >
@@ -220,79 +179,42 @@ export function AboutRightPage({ data }: Pick<AboutPageProps, 'data'>) {
         ))}
       </div>
 
-      {/* Personal Index Card Details */}
-      <div className="rounded-sm border border-ink/15 bg-parchment-50/80 p-4">
-        <h2 className="mb-3 flex items-center gap-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-bordeaux">
-          <Sparkles className="h-3 w-3 text-brass-dark" />
-          Fiche Personnelle · Biodata Ringkas
-        </h2>
-        <dl className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {data.personalDetails.map((detail) => (
-            <div
-              key={detail.label}
-              className="border-b border-dashed border-ink/15 pb-1.5"
-            >
-              <dt className="font-sans text-[10px] uppercase tracking-wider text-ink-muted">
-                {detail.label}
-              </dt>
-              <dd className="mt-0.5 font-serif text-sm font-semibold text-ink">
-                {detail.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-
-      {/* Education Block */}
-      <div className="rounded-sm border border-ink/15 bg-parchment-50/80 p-4">
-        <div className="flex flex-wrap items-start justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm bg-bordeaux/10 text-bordeaux">
-              <GraduationCap className="h-3.5 w-3.5" />
+      <dl className="divide-y divide-ink/12 border-y border-ink/12">
+        <div className="flex flex-col gap-0.5 py-1.5">
+          <dt className="font-sans text-[length:var(--bk-meta)] uppercase tracking-[0.1em] text-ink-muted">
+            Pendidikan
+          </dt>
+          <dd className="leading-tight">
+            <span className="block font-serif text-[length:var(--bk-body)] font-semibold text-ink">
+              {data.education.institution}
             </span>
-            <div>
-              <span className="block font-sans text-[9px] uppercase tracking-[0.18em] text-ink-muted">
-                Pendidikan · Formation
-              </span>
-              <h3 className="font-display text-sm font-semibold text-ink">
-                {data.education.institution}
-              </h3>
-            </div>
+            <span className="font-sans text-[length:var(--bk-meta)] text-bordeaux">
+              {data.education.major} · {data.education.period}
+            </span>
+          </dd>
+        </div>
+
+        {data.personalDetails.slice(0, 3).map((detail) => (
+          <div
+            key={detail.label}
+            className="flex items-baseline justify-between gap-2 py-1"
+          >
+            <dt className="shrink-0 font-sans text-[length:var(--bk-meta)] uppercase tracking-[0.08em] text-ink-muted">
+              {detail.label}
+            </dt>
+            <dd className="truncate text-right font-serif text-[length:var(--bk-sub)] font-semibold leading-tight text-ink">
+              {detail.value}
+            </dd>
           </div>
+        ))}
+      </dl>
 
-          <span className="rounded-sm border border-brass/40 bg-parchment-100 px-2 py-0.5 font-mono text-[10px] text-ink-soft">
-            {data.education.period}
-          </span>
-        </div>
-
-        <p className="mt-2 font-serif text-sm font-medium text-bordeaux">
-          {data.education.major}
-        </p>
-        {data.education.note && (
-          <p className="mt-1 font-sans text-[11px] text-ink-muted">
-            {data.education.note}
-          </p>
-        )}
-      </div>
-
-      {/* Interests & Inspirations */}
-      <div className="space-y-2">
-        <h3 className="flex items-center gap-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-muted">
-          <Heart className="h-3 w-3 text-bordeaux" />
-          Inspirasi &amp; Minat Harian
-        </h3>
-        <div className="flex flex-wrap gap-1.5">
-          {data.interests.map((interest) => (
-            <span
-              key={interest}
-              className="inline-flex items-center rounded-sm border border-ink/15 bg-parchment-50/90 px-2.5 py-1 font-serif italic text-xs text-ink shadow-sm"
-            >
-              <span className="mr-1 text-brass">✦</span>
-              {interest}
-            </span>
-          ))}
-        </div>
-      </div>
+      <p className="font-serif italic text-[length:var(--bk-sub)] leading-snug text-ink-muted">
+        <span className="mr-1 font-sans text-[length:var(--bk-meta)] not-italic uppercase tracking-[0.12em] text-bordeaux">
+          Minat
+        </span>
+        {data.interests.join(' · ')}
+      </p>
     </section>
   );
 }

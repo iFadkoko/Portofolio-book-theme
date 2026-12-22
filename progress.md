@@ -13,6 +13,31 @@ The **3D Editorial Book Portfolio** now keeps the 3D hardcover STL book permanen
 
 ## Completed Work
 
+### 12. Native 1:1 Crisp Mobile Landscape Typography (`--bk-*` Tokens) (2026-12-22)
+- Replaced `transform: scale(0.46)` shrink on compact landscape phones (which made body text ~`5.3px` and unreadable on Oppo F5 `720×360`) with **native `1:1` rendering** using responsive CSS typography tokens (`--bk-*` with `clamp()` inside `.book-page-mobile` in `src/app/globals.css`: ~`18px` hero, `16px` H1, `13px` H2, **`11px` crisp body**, `10px` sub, `9px` meta, `86px` Pas Photo).
+- Kept proportional `390px` canonical scaling (`[0.82, 1.18]`) for tablets/iPads, laptops, and desktops via `.book-page-root`.
+- Slightly expanded mobile landscape framing in `src/components/three/BookScene.tsx` (`fitWidth = 4.54`, `fitHeight = 3.44`, `openTargetZ = -0.05`) and raised minimum bookmark `tabScale` in `src/components/Navbar.tsx` from `0.56` → **`0.72`**.
+- Wired `--bk-*` tokens across `EditorialHeader.tsx` and all 6 chapter modules (`HeroPage`, `AboutPage`, `SkillsPage`, `ProjectsPage`, `ExperiencePage`, `ContactPage`).
+
+### 11. Exact Proportional Book-Page Scaling (`390×580` Canonical Canvas) & Visual Polish (2026-12-22)
+- Calibrated proportional `transform: scale(pageScale)` (`CANONICAL_PAGE_W = 390`, clamped `[0.42, 1.22]`) in `src/components/pages/PageTransitionWrapper.tsx` so **small phones (`640×360`), Oppo F5 (`720×360`, `scale ≈ 0.46`), large phones (`844×390`–`932×430`), iPads/tablets (`1024×768`, `scale ≈ 0.88`), laptops (`1440×900`, `scale ≈ 1.06`), and desktops (`1920×1080+`, cap `1.22`)** all display the exact same desktop-matched book layout without oversized fonts or vertical clipping.
+- Removed viewport breakpoints (`sm:`, `md:`, `lg:`, `xl:`) inside `EditorialHeader.tsx` and all 6 chapter modules (`HeroPage`, `AboutPage`, `SkillsPage`, `ProjectsPage`, `ExperiencePage`, `ContactPage`) so typography, Pas Photo (`158px`), buttons, and single-line email fit identically on every screen.
+- Scaled the 6 top-edge bookmark tabs smoothly with `bookOuterRect.width` in `src/components/Navbar.tsx` (with brighter readable parchment on inactive tabs) and kept the **Fullscreen** button directly below **Inspect 3D** and **Replay**.
+- Added `.book-img-feather` (soft elliptical radial CSS mask + subtle warm sepia toning) in `src/app/globals.css` so raster desk/envelope illustrations blend into the 3D cream paper with no visible rectangular edges, and hid the center-spine scrollbar track while preserving scroll.
+
+### 10. Transparent Ink-on-3D-Paper Blending & Minimalist Declutter (2026-12-22)
+- **`src/components/three/STLBookModel.tsx` & `BookScene.tsx`**:
+  - Brightened 3D open-book paper tints (`#faf4e8` ivory cream) using `creamPaper` map (`bumpScale: 0.004`, `roughness: 0.92`) and removed fake gray mock text lines from resting pages so real HTML typography prints directly on spotless 3D paper.
+  - Balanced overhead reading lighting (`ambientLight: 0.86`, `hemisphereLight: 0.84`, soft fill point light) and inset projected inner-page margins (`±1.91` outer, `±0.11` spine gutter, `±1.34` top/bottom).
+- **`src/components/pages/PageTransitionWrapper.tsx` & `src/app/globals.css`**:
+  - Replaced opaque paper box overlays with transparent `.book-ink-page` blending so the real lit 3D paper grain, shadows, spine crease, and deckle edges show straight behind the text.
+  - Removed duplicate running header bars, silk ribbon div, Roman numeral dot strip, and floating colophon line — leaving only quiet bottom book catchwords (`← Prev` / `Next →`) and page numbers.
+- **`src/components/Navbar.tsx`**:
+  - Removed top-left masthead pill, keyboard hint pill, and GPU switcher pill (adaptive `Auto` GPU profile continues running silently).
+  - Kept only the **6 top-edge bookmark tabs** and **2 discreet desk icon buttons** (`Inspect 3D` and `Replay`).
+- **All 6 Chapters & `EditorialHeader.tsx`**:
+  - Stripped all nested bordered cards, shadow boxes, and noisy badges into calm, scannable hairline-ruled printed book typography with `mix-blend-multiply` illustrations and underlined letter-paper inputs.
+
 ### 9. Upgrade to Next.js 16.5.3 (Turbopack) & Native ESLint Flat Config (2026-12-22)
 - Upgraded `next` (`^15.5.31` → `^16.5.3`) and `eslint-config-next` (`15.5.31` → `^16.5.3`), 0 npm vulnerabilities.
 - Migrated `"lint"` script in `package.json` from removed `next lint` to `eslint .`, and updated `eslint.config.mjs` to use native Flat Config imports (`eslint-config-next/core-web-vitals`, `eslint-config-next/typescript`) with `react-hooks/immutability` scoped off only for `src/components/three/**/*.{ts,tsx}`.

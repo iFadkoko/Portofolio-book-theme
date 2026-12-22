@@ -105,11 +105,11 @@ const CLOSED_CAM_POS = new THREE.Vector3(0.2, 3.45, 5.15);
 const CLOSED_TARGET = new THREE.Vector3(0, 0.04, 0);
 const OPEN_TARGET_Y = 0.16;
 
-// Exact inner-paper & outer-cover coordinates at Y = 0.18 (top surface of open spread)
-const LEFT_PAGE_MIN = new THREE.Vector3(-1.98, 0.18, -1.4);
-const LEFT_PAGE_MAX = new THREE.Vector3(-0.06, 0.18, 1.4);
-const RIGHT_PAGE_MIN = new THREE.Vector3(0.06, 0.18, -1.4);
-const RIGHT_PAGE_MAX = new THREE.Vector3(1.98, 0.18, 1.4);
+// Authentic printed-book text area inset cleanly inside the 3D deckle paper margins & spine dip
+const LEFT_PAGE_MIN = new THREE.Vector3(-1.91, 0.18, -1.34);
+const LEFT_PAGE_MAX = new THREE.Vector3(-0.11, 0.18, 1.34);
+const RIGHT_PAGE_MIN = new THREE.Vector3(0.11, 0.18, -1.34);
+const RIGHT_PAGE_MAX = new THREE.Vector3(1.91, 0.18, 1.34);
 const BOOK_OUTER_MIN = new THREE.Vector3(-2.22, 0.18, -1.56);
 const BOOK_OUTER_MAX = new THREE.Vector3(2.22, 0.18, 1.56);
 
@@ -119,7 +119,7 @@ function isCompactLandscapeSize(width: number, height: number): boolean {
 
 /** Shifts open book gently lower on screen so top bookmark tabs never crowd the edge. */
 function getOpenTargetZ(width: number, height: number): number {
-  return isCompactLandscapeSize(width, height) ? -0.06 : -0.1;
+  return isCompactLandscapeSize(width, height) ? -0.05 : -0.1;
 }
 
 function computeOpenCameraY(width: number, height: number): number {
@@ -128,9 +128,9 @@ function computeOpenCameraY(width: number, height: number): number {
   const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(CAMERA_FOV / 2));
 
   if (isCompactLandscapeSize(width, height)) {
-    // Smartphone landscape: maximize readable two-page spread with clean room for slim top tabs & side thumb controls
-    const fitWidth = 4.62;
-    const fitHeight = 3.68;
+    // Smartphone landscape: give slightly larger crisp pages while keeping full 3D book & tabs framed
+    const fitWidth = 4.54;
+    const fitHeight = 3.44;
     const dist = Math.max(
       fitHeight / (2 * tanHalfFov),
       fitWidth / (2 * tanHalfFov * aspect)
@@ -435,13 +435,13 @@ function EditorialCandleLighting({
 
   return (
     <>
-      <ambientLight color="#ffeed6" intensity={0.62} />
-      <hemisphereLight args={['#fff4df', '#2c1810', 0.72]} />
+      <ambientLight color="#fff4e2" intensity={0.86} />
+      <hemisphereLight args={['#fff8ea', '#352016', 0.84]} />
 
       <directionalLight
-        position={[3.6, 5.8, 3.4]}
-        intensity={2.25}
-        color="#ffe1b8"
+        position={[3.4, 6.2, 2.8]}
+        intensity={1.95}
+        color="#ffe8c8"
         castShadow={shadowsEnabled}
         shadow-mapSize-width={shadowMapSize}
         shadow-mapSize-height={shadowMapSize}
@@ -454,19 +454,20 @@ function EditorialCandleLighting({
         shadow-camera-bottom={-4}
       />
 
+      {/* Soft overhead desk reading lamp fill so both open pages are evenly, warmly readable */}
       <pointLight
         ref={candleLightRef}
-        position={[-2.8, 2.6, 2.1]}
-        color="#ffae5c"
-        intensity={3.2}
-        distance={12}
+        position={[-2.2, 3.2, 1.6]}
+        color="#ffbe78"
+        intensity={2.6}
+        distance={13}
         decay={1.5}
       />
 
       <directionalLight
-        position={[-3.2, 2.8, -3.5]}
+        position={[-3.2, 3.6, -2.8]}
         intensity={0.95}
-        color="#f0cfa0"
+        color="#f5dcba"
       />
     </>
   );

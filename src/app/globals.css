@@ -165,27 +165,67 @@
       inset -1px 0 0 rgba(250, 246, 238, 0.5);
   }
 
+  /* Transparent ink-on-3D-paper layer: lets the real lit 3D paper shine through while sharpening text contrast */
+  .book-ink-page {
+    background: radial-gradient(
+      ellipse at center,
+      rgba(252, 247, 236, 0.22) 0%,
+      rgba(252, 247, 236, 0.1) 70%,
+      rgba(252, 247, 236, 0) 100%
+    );
+    color: #221812;
+  }
+
+  /* Desktop & tablet canonical 390px typography tokens */
+  .book-page-root {
+    --bk-hero: 30px;
+    --bk-h1: 22px;
+    --bk-h2: 14.5px;
+    --bk-body: 11.5px;
+    --bk-sub: 10.5px;
+    --bk-meta: 9.5px;
+    --bk-dropcap: 34px;
+    --bk-photo: 158px;
+    --bk-pad-x: 20px;
+    --bk-pad-y: 16px;
+  }
+
+  /* Native 1:1 crisp pocket-book tokens for compact landscape phones (e.g. Oppo F5 720x360) */
+  .book-page-mobile {
+    --bk-hero: clamp(16px, 2.5vw, 20px);
+    --bk-h1: clamp(14.5px, 2.2vw, 17px);
+    --bk-h2: clamp(12px, 1.8vw, 14px);
+    --bk-body: clamp(10.5px, 1.55vw, 11.5px);
+    --bk-sub: clamp(9.5px, 1.4vw, 10.5px);
+    --bk-meta: clamp(8.5px, 1.2vw, 9.5px);
+    --bk-dropcap: clamp(22px, 3.4vw, 28px);
+    --bk-photo: clamp(76px, 12vw, 102px);
+    --bk-pad-x: 11px;
+    --bk-pad-y: 8px;
+  }
+
+  /* Soft elliptical mask so raster illustrations dissolve cleanly into the 3D cream paper */
+  .book-img-feather {
+    filter: sepia(0.16) contrast(0.96) brightness(0.99);
+    -webkit-mask-image: radial-gradient(
+      ellipse 74% 74% at 50% 50%,
+      #000 52%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 74% 74% at 50% 50%,
+      #000 52%,
+      transparent 100%
+    );
+  }
+
   .book-page-scroll {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(102, 83, 68, 0.32) transparent;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 
   .book-page-scroll::-webkit-scrollbar {
-    width: 5px;
-    height: 5px;
-  }
-
-  .book-page-scroll::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  .book-page-scroll::-webkit-scrollbar-thumb {
-    background: rgba(102, 83, 68, 0.28);
-    border-radius: 9999px;
-  }
-
-  .book-page-scroll::-webkit-scrollbar-thumb:hover {
-    background: rgba(107, 39, 55, 0.55);
+    display: none;
   }
 
   .no-scrollbar::-webkit-scrollbar {
@@ -195,49 +235,6 @@
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
-  }
-
-  /* Compact typography & spacing for short-height landscape smartphones (<= 540px tall) */
-  .book-compact-landscape header.mb-4 {
-    margin-bottom: 0.5rem;
-  }
-
-  .book-compact-landscape h1 {
-    font-size: 1.2rem;
-    line-height: 1.15;
-  }
-
-  .book-compact-landscape h2 {
-    font-size: 0.92rem;
-    line-height: 1.2;
-  }
-
-  .book-compact-landscape h3 {
-    font-size: 0.82rem;
-  }
-
-  .book-compact-landscape p,
-  .book-compact-landscape li {
-    font-size: 0.68rem;
-    line-height: 1.38;
-  }
-
-  .book-compact-landscape button,
-  .book-compact-landscape a {
-    font-size: 0.62rem;
-  }
-
-  .book-compact-landscape .space-y-4 > :not([hidden]) ~ :not([hidden]),
-  .book-compact-landscape .space-y-5 > :not([hidden]) ~ :not([hidden]) {
-    margin-top: 0.55rem;
-  }
-
-  .book-compact-landscape .p-4 {
-    padding: 0.6rem;
-  }
-
-  .book-compact-landscape .p-3\.5 {
-    padding: 0.5rem;
   }
 }
 

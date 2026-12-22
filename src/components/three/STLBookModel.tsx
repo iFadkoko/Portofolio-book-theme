@@ -41,12 +41,12 @@ const PAPER_TEXTURE_PATHS = {
 } as const;
 
 const PAPER_TINT_BY_VARIANT: Record<PaperTextureVariant, string> = {
-  cream: '#f6ecda',
-  vintage: '#efe2cb',
-  grid: '#f5efe2',
-  kraft: '#e3cea9',
-  linen: '#f3ebde',
-  watercolor: '#f4ece0',
+  cream: '#faf4e8',
+  vintage: '#f6eedc',
+  grid: '#f8f3e8',
+  kraft: '#f1e4cb',
+  linen: '#f7f1e5',
+  watercolor: '#f8f2e6',
 };
 
 const OPENING_DURATION = 2.45;
@@ -575,19 +575,19 @@ export function STLBookModel({
         metalness: 0.0,
       }),
       pageBlock: new THREE.MeshStandardMaterial({
-        color: '#f6ecda',
-        map: textures.vintagePaper,
-        bumpMap: textures.vintagePaper,
-        bumpScale: 0.008,
-        roughness: 0.89,
+        color: '#faf4e8',
+        map: textures.creamPaper,
+        bumpMap: textures.creamPaper,
+        bumpScale: 0.004,
+        roughness: 0.92,
         metalness: 0.0,
       }),
       flipPagePrimary: new THREE.MeshStandardMaterial({
-        color: '#f6ecda',
+        color: '#faf4e8',
         map: flipMap,
         bumpMap: textures.creamPaper,
-        bumpScale: 0.006,
-        roughness: 0.84,
+        bumpScale: 0.005,
+        roughness: 0.86,
         metalness: 0.0,
         side: THREE.DoubleSide,
       }),
@@ -595,17 +595,17 @@ export function STLBookModel({
         color: '#f5ebd6',
         map: flipMap,
         bumpMap: textures.creamPaper,
-        bumpScale: 0.006,
-        roughness: 0.84,
+        bumpScale: 0.005,
+        roughness: 0.86,
         metalness: 0.0,
         side: THREE.DoubleSide,
       }),
       restingLeftBase: new THREE.MeshStandardMaterial({
-        color: '#f6ecda',
+        color: '#faf4e8',
         map: textures.creamPaper,
         bumpMap: textures.creamPaper,
-        bumpScale: 0.005,
-        roughness: 0.86,
+        bumpScale: 0.004,
+        roughness: 0.9,
         metalness: 0.0,
         side: THREE.DoubleSide,
       }),
@@ -945,20 +945,20 @@ export function STLBookModel({
         pageGroup.scale.y = 1 + arcLift * (0.34 + i * 0.06);
       }
     } else {
-      // Rest top sheet cleanly atop the right page block (with gentle hover lift for 'next')
+      // Only show the right top sheet when hovering corner peek so resting open pages stay spotless clean paper
       const nextLift =
         cornerPeekAngleRef.current > 0.001 ? cornerPeekAngleRef.current : 0;
       for (let i = 0; i < INTRO_CASCADE_COUNT; i++) {
         const pageGroup = cascadePageRefs.current[i];
         if (!pageGroup) continue;
-        pageGroup.visible = i === 0 && coverT > 0.35;
+        pageGroup.visible = i === 0 && nextLift > 0.002;
         if (i === 0) {
           pageGroup.rotation.z = nextLift;
-          pageGroup.position.y = 0.176 + nextLift * 0.12;
+          pageGroup.position.y = 0.178 + nextLift * 0.12;
           pageGroup.scale.y = 1 + nextLift * 1.4;
         } else {
           pageGroup.rotation.z = 0;
-          pageGroup.position.y = 0.176;
+          pageGroup.position.y = 0.178;
           pageGroup.scale.y = 1;
         }
       }
@@ -1076,7 +1076,7 @@ export function STLBookModel({
         receiveShadow={shadowsEnabled}
       />
 
-      {/* Crisp Resting Top Folios on the Left Spread */}
+      {/* Crisp Resting Top Folios on the Left Spread (clean spotless cotton paper for ink legibility) */}
       {Array.from({ length: LEFT_STACK_COUNT }).map((_, idx) => (
         <mesh
           key={`left-stack-${idx}`}
@@ -1084,11 +1084,7 @@ export function STLBookModel({
             restingLeftPageRefs.current[idx] = el;
           }}
           geometry={geometries.flipPage}
-          material={
-            idx === LEFT_STACK_COUNT - 1
-              ? materials.flipPagePrimary
-              : materials.restingLeftBase
-          }
+          material={materials.restingLeftBase}
           position={[0, 0.168 + idx * 0.005, 0]}
           visible={false}
           receiveShadow={shadowsEnabled}

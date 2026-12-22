@@ -9,7 +9,6 @@ import {
   BookSceneWrapper,
   type BookLoadProgress,
   type BookPhase,
-  type GraphicsPreset,
   type ProjectedBookBounds,
 } from '@/components/three/BookSceneWrapper';
 import { useGraphicsProfile } from '@/components/three/useGraphicsProfile';
@@ -31,7 +30,6 @@ import {
 } from '@/components/pages';
 
 const MID_FLIP_SWAP_MS = 300;
-const PRESET_CYCLE: GraphicsPreset[] = ['auto', 'high', 'eco'];
 
 function formatAssetLabel(rawPath: string): string {
   if (!rawPath) return '';
@@ -186,12 +184,6 @@ export default function HomePage() {
   const handleExitInspect = useCallback(() => {
     setIsInspecting(false);
   }, []);
-
-  const handleCycleGraphicsPreset = useCallback(() => {
-    const idx = PRESET_CYCLE.indexOf(graphicsProfile.preset);
-    const next = PRESET_CYCLE[(idx + 1) % PRESET_CYCLE.length];
-    graphicsProfile.setPreset(next);
-  }, [graphicsProfile]);
 
   const handleOpeningComplete = useCallback(() => {
     setBookPhase('open');
@@ -425,18 +417,13 @@ export default function HomePage() {
         bookSubtitle={portfolioData.hero.editionLabel}
       />
 
-      {/* Book-Integrated Floating Atelier Controls & Top-Edge Bookmark Tabs */}
+      {/* Minimalist Book-Integrated Bookmark Tabs & 2 Discreet Desk Icons */}
       <Navbar
         pages={portfolioData.pages}
         activePage={activePage}
-        bookSpineTitle={portfolioData.meta.bookSpineTitle}
-        editionYear={portfolioData.meta.editionYear}
         onSelectPage={handleSelectPage}
         onReplayOpening={handleReplayOpening}
         onToggleInspect={handleToggleInspect}
-        graphicsPreset={graphicsProfile.preset}
-        graphicsTier={graphicsProfile.tier}
-        onCycleGraphicsPreset={handleCycleGraphicsPreset}
         bookOuterRect={bookBounds?.bookOuter ?? null}
         isCompactLandscape={orientation.isCompactLandscape}
         visible={isNavVisible}
@@ -444,14 +431,12 @@ export default function HomePage() {
         isWebGLFallback={isWebGLFallback}
       />
 
-      {/* Interactive Two-Page Spread Projected Directly Inside the Open 3D Book */}
+      {/* Transparent Ink-on-3D-Paper Spread */}
       <main>
         <PageTransitionWrapper
           activePage={activePage}
           displayedPage={displayedPage}
           pages={portfolioData.pages}
-          bookSpineTitle={portfolioData.meta.bookSpineTitle}
-          colophon={portfolioData.meta.colophon}
           onSelectPage={handleSelectPage}
           onCornerPeekChange={setCornerPeek}
           bounds={bookBounds}
