@@ -42,7 +42,7 @@ export default function RootLayout({
       lang="en"
       className={`${cormorantGaramond.variable} ${playfairDisplay.variable} ${dmSans.variable}`}
     >
-      <body className="min-h-screen bg-parchment-100 text-ink font-sans antialiased selection:bg-bordeaux/20 selection:text-ink">
+      <body className="min-h-screen bg-[#160e0a] text-ink font-sans antialiased selection:bg-bordeaux/20 selection:text-ink">
         {children}
       </body>
     </html>
