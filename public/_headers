@@ -1,0 +1,14 @@
+# Immutable CDN caching for static export assets (Cloudflare Pages / Netlify)
+# Keeps repeat visits near-zero bandwidth and zero server compute.
+
+/models/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate

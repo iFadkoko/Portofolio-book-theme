@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Paper texture assets */
+  --paper-cream-cotton: url('/assets/paper-textures/paper-cream-cotton.webp');
+  --paper-grid-notebook: url('/assets/paper-textures/paper-grid-notebook.webp');
+  --paper-kraft-recycled: url('/assets/paper-textures/paper-kraft-recycled.webp');
+  --paper-linen-pressed: url('/assets/paper-textures/paper-linen-pressed.webp');
+  --paper-vintage-aged: url('/assets/paper-textures/paper-vintage-aged.webp');
+
+  /* Atmospheric background paper textures */
+  --bg-paper-ai: url('/assets/background/ai-paper-texture.webp');
+  --bg-crumpled-folds: url('/assets/background/crumpled-soft-folds.webp');
+  --bg-watercolor-grain: url('/assets/background/watercolor-coarse-grain.webp');
+
+  /* Editorial navbar & decorative illustration assets */
+  --asset-navbar-open-book: url('/assets/navbar/navbar-open-book.webp');
+  --asset-navbar-bookmark-tab: url('/assets/navbar/navbar-bookmark-tab.webp');
+  --asset-navbar-closed-journal: url('/assets/navbar/navbar-closed-journal.webp');
+  --asset-hero-book-stack: url('/assets/components/hero-desk-book-stack.webp');
+  --asset-ripped-note: url('/assets/components/card-ripped-paper-note.webp');
+  --asset-manila-folder: url('/assets/components/resume-manila-folder.webp');
+  --asset-contact-envelope: url('/assets/components/contact-envelope-letter.webp');
+
+  /* French Bossa Nova / Jazz editorial palette */
+  --color-parchment-light: #faf6ee;
+  --color-parchment: #f5efe4;
+  --color-parchment-aged: #eadec9;
+  --color-ink: #241b15;
+  --color-ink-soft: #3d2f26;
+  --color-ink-muted: #665344;
+  --color-bordeaux: #6b2737;
+  --color-brass: #b08a4b;
+  --color-sage: #566853;
+  --color-espresso: #1d140e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #160e0a;
+    color: var(--color-ink);
+  }
+
+  body {
+    background-color: #160e0a;
+    background-image: radial-gradient(
+      ellipse at center,
+      rgba(54, 32, 22, 0.92) 0%,
+      rgba(24, 15, 11, 0.98) 65%,
+      rgba(14, 9, 6, 1) 100%
+    );
+    background-attachment: fixed;
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-playfair), Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .paper-cream {
+    background-color: #f7f1e6;
+    background-image:
+      linear-gradient(180deg, rgba(250, 246, 238, 0.55), rgba(245, 239, 228, 0.72)),
+      var(--paper-cream-cotton);
+    background-size: cover;
+    background-position: center;
+  }
+
+  .paper-vintage {
+    background-color: #efe3ce;
+    background-image:
+      linear-gradient(180deg, rgba(245, 236, 220, 0.45), rgba(234, 222, 201, 0.62)),
+      var(--paper-vintage-aged);
+    background-size: cover;
+    background-position: center;
+  }
+
+  .paper-grid {
+    background-color: #f5efe4;
+    background-image:
+      linear-gradient(180deg, rgba(250, 246, 238, 0.55), rgba(245, 239, 228, 0.65)),
+      var(--paper-grid-notebook);
+    background-size: cover;
+    background-position: center;
+  }
+
+  .paper-kraft {
+    background-color: #dec9a8;
+    background-image:
+      linear-gradient(180deg, rgba(226, 206, 175, 0.35), rgba(212, 187, 149, 0.5)),
+      var(--paper-kraft-recycled);
+    background-size: cover;
+    background-position: center;
+  }
+
+  .paper-linen {
+    background-color: #f3ece0;
+    background-image:
+      linear-gradient(180deg, rgba(248, 243, 234, 0.5), rgba(238, 229, 214, 0.68)),
+      var(--paper-linen-pressed);
+    background-size: cover;
+    background-position: center;
+  }
+
+  .paper-watercolor {
+    background-color: #f4ede1;
+    background-image:
+      linear-gradient(180deg, rgba(250, 246, 238, 0.5), rgba(242, 234, 220, 0.68)),
+      var(--bg-watercolor-grain);
+    background-size: cover;
+    background-position: center;
+  }
+
+  .paper-crumpled {
+    background-color: #f2eadc;
+    background-image:
+      linear-gradient(180deg, rgba(248, 242, 232, 0.48), rgba(236, 226, 208, 0.65)),
+      var(--bg-crumpled-folds);
+    background-size: cover;
+    background-position: center;
+  }
+
+  .editorial-rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(102, 83, 68, 0.35) 15%,
+      rgba(176, 138, 75, 0.65) 50%,
+      rgba(102, 83, 68, 0.35) 85%,
+      transparent 100%
+    );
+  }
+
+  .book-spine-crease {
+    background: linear-gradient(
+      90deg,
+      rgba(36, 27, 21, 0) 0%,
+      rgba(36, 27, 21, 0.06) 45%,
+      rgba(36, 27, 21, 0.14) 50%,
+      rgba(36, 27, 21, 0.05) 55%,
+      rgba(36, 27, 21, 0) 100%
+    );
+  }
+
+  .book-gutter-left {
+    box-shadow:
+      inset -18px 0 28px -14px rgba(29, 20, 14, 0.34),
+      inset -4px 0 8px -2px rgba(29, 20, 14, 0.18),
+      inset 1px 0 0 rgba(250, 246, 238, 0.5);
+  }
+
+  .book-gutter-right {
+    box-shadow:
+      inset 18px 0 28px -14px rgba(29, 20, 14, 0.34),
+      inset 4px 0 8px -2px rgba(29, 20, 14, 0.18),
+      inset -1px 0 0 rgba(250, 246, 238, 0.5);
+  }
+
+  .book-page-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(102, 83, 68, 0.32) transparent;
+  }
+
+  .book-page-scroll::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  .book-page-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .book-page-scroll::-webkit-scrollbar-thumb {
+    background: rgba(102, 83, 68, 0.28);
+    border-radius: 9999px;
+  }
+
+  .book-page-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(107, 39, 55, 0.55);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Compact typography & spacing for short-height landscape smartphones (<= 540px tall) */
+  .book-compact-landscape header.mb-4 {
+    margin-bottom: 0.5rem;
+  }
+
+  .book-compact-landscape h1 {
+    font-size: 1.2rem;
+    line-height: 1.15;
+  }
+
+  .book-compact-landscape h2 {
+    font-size: 0.92rem;
+    line-height: 1.2;
+  }
+
+  .book-compact-landscape h3 {
+    font-size: 0.82rem;
+  }
+
+  .book-compact-landscape p,
+  .book-compact-landscape li {
+    font-size: 0.68rem;
+    line-height: 1.38;
+  }
+
+  .book-compact-landscape button,
+  .book-compact-landscape a {
+    font-size: 0.62rem;
+  }
+
+  .book-compact-landscape .space-y-4 > :not([hidden]) ~ :not([hidden]),
+  .book-compact-landscape .space-y-5 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.55rem;
+  }
+
+  .book-compact-landscape .p-4 {
+    padding: 0.6rem;
+  }
+
+  .book-compact-landscape .p-3\.5 {
+    padding: 0.5rem;
+  }
+}
+
+@keyframes phone-rotate-hint {
+  0%,
+  18% {
+    transform: rotate(0deg);
+  }
+  48%,
+  72% {
+    transform: rotate(-90deg);
+  }
+  96%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.phone-rotate-anim {
+  animation: phone-rotate-hint 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Custom warm parchment scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(234, 222, 201, 0.45);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(102, 83, 68, 0.38);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 39, 55, 0.6);
+}
