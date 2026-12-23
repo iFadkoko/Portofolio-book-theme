@@ -175,7 +175,7 @@ export function ProjectsRightPage({
       </div>
 
       <p className="border-t border-ink/12 pt-1.5 text-center font-serif italic text-[length:var(--bk-meta)] text-ink-muted">
-        — Catalogue des Œuvres · 2024–2025 —
+        — Catalogue des Œuvres · 2025–2026 —
       </p>
     </section>
   );

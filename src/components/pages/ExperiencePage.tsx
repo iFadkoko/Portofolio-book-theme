@@ -112,8 +112,8 @@ export function ExperienceLeftPage({
         {(
           [
             { key: 'all', label: 'Semua' },
-            { key: 'pkl', label: 'PKL' },
-            { key: 'part-time', label: 'Part-Time' },
+            { key: 'organization', label: 'Bootcamp' },
+            { key: 'freelance', label: 'Mandiri' },
           ] as const
         ).map((tab) => {
           const active = filter === tab.key;
