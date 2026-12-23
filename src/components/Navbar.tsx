@@ -102,11 +102,11 @@ export function Navbar({
     setMobileDrawerOpen(false);
   };
 
-  // Scale the 6 physical top bookmark tabs smoothly (kept >= 0.72 so mobile labels stay crisp & tappable)
+  // Scale the 6 physical top bookmark tabs smoothly (kept >= 0.76 so mobile labels stay crisp & tappable)
   const tabScale = bookOuterRect
-    ? Math.min(1, Math.max(0.72, bookOuterRect.width / 760))
+    ? Math.min(1.04, Math.max(0.76, bookOuterRect.width / 760))
     : 1;
-  const tabBarHeight = Math.round(30 * tabScale);
+  const tabBarHeight = Math.round(33 * tabScale);
   const tabsCenterX = bookOuterRect
     ? bookOuterRect.left + bookOuterRect.width / 2
     : undefined;
@@ -129,7 +129,7 @@ export function Navbar({
             : 'right-4 top-3 hidden md:flex'
         } ${
           visible
-            ? 'pointer-events-auto opacity-70 hover:opacity-100'
+            ? 'pointer-events-auto opacity-80 hover:opacity-100'
             : 'pointer-events-none opacity-0'
         }`}
       >
@@ -201,36 +201,36 @@ export function Navbar({
               onClick={() => handleNavigate(page.id)}
               aria-current={isActive ? 'page' : undefined}
               disabled={isFlipping}
-              className={`group relative flex items-center justify-center rounded-t-[5px] border border-b-0 transition-all duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#d4aa5a] ${
+              className={`group relative flex items-center justify-center rounded-t-[6px] border border-b-0 transition-all duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#d4aa5a] ${
                 visible && !isFlipping
                   ? 'pointer-events-auto'
                   : 'pointer-events-none'
               } ${
                 isActive
-                  ? 'h-[30px] border-[#b08a4b]/70 bg-[#faf4e8] px-3.5 text-[#221812] shadow-[0_-3px_10px_rgba(0,0,0,0.28)]'
-                  : 'h-[23px] border-[#b08a4b]/35 bg-[#dfd0b8]/88 px-3 text-[#3f2f23] hover:h-[28px] hover:bg-[#f5ede0] hover:text-[#221812]'
+                  ? 'h-[33px] border-[#b08a4b]/80 bg-[#fbf6eb] px-3.5 text-[#1e1510] shadow-[0_-3px_12px_rgba(0,0,0,0.32),inset_0_1px_0_rgba(255,255,255,0.85)]'
+                  : 'h-[26px] border-[#b08a4b]/45 bg-[#e3d4bc]/90 px-3 text-[#2e2219] shadow-[0_-1px_5px_rgba(0,0,0,0.2)] hover:h-[31px] hover:bg-[#f7efe1] hover:text-[#1e1510]'
               }`}
             >
               {isActive && (
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[2px] rounded-t-[5px] bg-[#6b2737]"
+                  className="absolute inset-x-0 top-0 h-[2.5px] rounded-t-[6px] bg-[#6b2737]"
                 />
               )}
 
               <span className="flex items-baseline gap-1 whitespace-nowrap">
                 <span
-                  className={`font-serif italic text-[11px] ${
+                  className={`font-serif italic text-[12px] ${
                     isActive
-                      ? 'font-semibold text-[#6b2737]'
-                      : 'text-[#6e5534] group-hover:text-[#6b2737]'
+                      ? 'font-bold text-[#6b2737]'
+                      : 'font-semibold text-[#5e4422] group-hover:text-[#6b2737]'
                   }`}
                 >
                   {page.numeral}.
                 </span>
                 <span
-                  className={`font-sans text-[10px] uppercase tracking-[0.12em] ${
-                    isActive ? 'font-semibold' : 'font-medium'
+                  className={`font-sans text-[11px] uppercase tracking-[0.11em] ${
+                    isActive ? 'font-bold' : 'font-semibold'
                   }`}
                 >
                   {page.shortLabel}

@@ -233,16 +233,16 @@ export function PageTransitionWrapper({
                     onMouseEnter={() => onCornerPeekChange?.('prev')}
                     onMouseLeave={() => onCornerPeekChange?.(null)}
                     onClick={() => onSelectPage(prevMeta.id)}
-                    className="group inline-flex items-center gap-0.5 font-serif italic text-[10px] text-ink-soft transition hover:text-bordeaux"
+                    className="group inline-flex items-center gap-0.5 font-serif text-[length:var(--bk-sub)] font-semibold italic text-[#2e2219] transition hover:text-bordeaux"
                   >
-                    <ChevronLeft className="h-3 w-3 transition-transform group-hover:-translate-x-0.5" />
+                    <ChevronLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
                     <span>{prevMeta.shortLabel}</span>
                   </button>
                 ) : (
                   <span className="h-3" aria-hidden="true" />
                 )}
 
-                <span className="font-serif text-[length:var(--bk-meta)] tracking-widest text-ink-muted/85">
+                <span className="font-serif text-[length:var(--bk-meta)] font-semibold tracking-widest text-[#4b3b2f]">
                   {leftFolioNum}
                 </span>
               </footer>
@@ -303,7 +303,7 @@ export function PageTransitionWrapper({
                   isCompactLandscape ? 'py-1' : 'py-2'
                 }`}
               >
-                <span className="font-serif text-[length:var(--bk-meta)] tracking-widest text-ink-muted/85">
+                <span className="font-serif text-[length:var(--bk-meta)] font-semibold tracking-widest text-[#4b3b2f]">
                   {rightFolioNum}
                 </span>
 
@@ -314,20 +314,20 @@ export function PageTransitionWrapper({
                     onMouseEnter={() => onCornerPeekChange?.('next')}
                     onMouseLeave={() => onCornerPeekChange?.(null)}
                     onClick={() => onSelectPage(nextMeta.id)}
-                    className="group inline-flex items-center gap-0.5 font-serif italic text-[10px] text-bordeaux transition hover:text-bordeaux-dark"
+                    className="group inline-flex items-center gap-0.5 font-serif text-[length:var(--bk-sub)] font-semibold italic text-bordeaux transition hover:text-bordeaux-dark"
                   >
                     <span>{nextMeta.shortLabel}</span>
-                    <ChevronRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+                    <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </button>
                 ) : (
                   <button
                     type="button"
                     disabled={isFlipping}
                     onClick={() => onSelectPage(1)}
-                    className="group inline-flex items-center gap-0.5 font-serif italic text-[10px] text-bordeaux transition hover:text-bordeaux-dark"
+                    className="group inline-flex items-center gap-0.5 font-serif text-[length:var(--bk-sub)] font-semibold italic text-bordeaux transition hover:text-bordeaux-dark"
                   >
                     <span>Cover</span>
-                    <RotateCcw className="h-2.5 w-2.5" />
+                    <RotateCcw className="h-3 w-3" />
                   </button>
                 )}
               </footer>

@@ -5,7 +5,8 @@ import type { PortfolioData } from '@/types/portfolio';
  * PORTFOLIO CONTENT DATA
  * ============================================================================
  * Content for Muhamad Fadli Firdaus. Facts sourced from
- * `archive-sources/research-notes.md`.
+ * `archive-sources/research-notes.md`, `archive-sources/ui-and-linkedin-research.md`,
+ * and owner-provided experience details.
  *
  * Pas Photo: place an image in `public/assets/` (e.g. `pas-photo.jpg`) and set
  * `about.pasPhoto.imageUrl = '/assets/pas-photo.jpg'`.
@@ -70,7 +71,7 @@ export const portfolioData: PortfolioData = {
       title: 'Experience',
       shortLabel: 'Experience',
       frenchTag: 'Chapitre V · Parcours',
-      subtitle: 'Pelatihan & projek mandiri',
+      subtitle: 'PKL & kerja part-time',
       paperVariant: 'kraft',
     },
     {
@@ -139,10 +140,13 @@ export const portfolioData: PortfolioData = {
       { label: 'Fokus', value: 'Web, Desktop, Computer Vision, IoT' },
       { label: 'Email', value: 'fadlidx1@gmail.com' },
     ],
+    // Verified via public academic records (kemendikdasmen.go.id & scribd.com)
+    // and corroborated by Perpus.site repo. Using 'Mahasiswa Aktif' instead of
+    // inferring a start year from NIM prefix; owner may replace with exact years.
     education: {
-      institution: 'Hacktiv8 × IBM',
-      major: 'Bootcamp Code Generation',
-      period: 'Sep 2025',
+      institution: 'Politeknik Pajajaran',
+      major: 'D3 Teknologi Komputer',
+      period: 'Mahasiswa Aktif',
     },
     handwrittenNote: {
       title: 'Catatan',
@@ -367,40 +371,46 @@ export const portfolioData: PortfolioData = {
   experience: {
     sectionTitle: 'Pengalaman',
     frenchSubtitle: 'Parcours',
-    intro: 'Pelatihan dan projek mandiri.',
-    folderLabel: 'DOSSIER · PARCOURS',
+    intro: 'Pengalaman PKL dan part-time.',
+    folderLabel: 'DOSSIER · PKL & PART-TIME',
     folderAssetPath: '/assets/components/resume-manila-folder.webp',
     items: [
       {
-        id: 'bootcamp-hacktiv8-ibm',
-        type: 'organization',
-        typeLabel: 'Bootcamp',
-        role: 'Peserta',
-        company: 'Hacktiv8 × IBM',
+        id: 'pkl-lerix',
+        type: 'pkl',
+        typeLabel: 'PKL',
+        role: 'Web Developer',
+        company: 'PT. Lerix Karya Nusantara',
         location: 'Indonesia',
-        period: 'Sep 2025',
-        duration: 'Bootcamp',
-        summary: 'Bootcamp Code Generation.',
-        responsibilities: ['Membangun versi pertama WhiteList.'],
-        achievements: [],
-        tools: ['Flutter', 'Dart'],
-      },
-      {
-        id: 'independent-projects',
-        type: 'freelance',
-        typeLabel: 'Mandiri',
-        role: 'Developer',
-        company: 'Projek Mandiri',
-        location: 'Bandung',
-        period: '2024 — Sekarang',
-        duration: 'Berjalan',
-        summary: 'Membangun web, aplikasi desktop, dan IoT secara mandiri.',
+        period: 'Mulai 2 Februari',
+        duration: '3 Bulan',
+        summary:
+          'PKL sebagai Web Developer di vendor software, IoT, dan layanan IT.',
         responsibilities: [
-          'Web: Perpus.site, My Repo, portfolio ini.',
-          'Desktop & IoT: FireGuard AI, HandVision, PADIPEDULI.',
+          'Membuat website company profile',
+          'Membuat website panduan pengguna aplikasi keuangan internal (simpan pinjam)',
         ],
         achievements: [],
-        tools: ['Next.js', 'Laravel', 'C#', 'Python', 'ESP32'],
+        tools: [],
+      },
+      {
+        id: 'parttime-lerix',
+        type: 'part-time',
+        typeLabel: 'Part-Time',
+        role: 'QA/QC & Web Developer',
+        company: 'PT. Lerix Karya Nusantara',
+        location: 'Indonesia',
+        period: 'Setelah PKL — Sekarang',
+        duration: 'Part-Time',
+        summary:
+          'Melanjutkan kerja part-time untuk QA/QC perangkat, software, dan pengembangan web.',
+        responsibilities: [
+          'QA/QC vending machine (hardware)',
+          'QA/QC software',
+          'Membuat website dengan vibe coding',
+        ],
+        achievements: [],
+        tools: [],
       },
     ],
   },

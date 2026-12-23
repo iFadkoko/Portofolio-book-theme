@@ -39,7 +39,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="id"
       className={`${cormorantGaramond.variable} ${playfairDisplay.variable} ${dmSans.variable}`}
     >
       <body className="min-h-screen bg-[#160e0a] text-ink font-sans antialiased selection:bg-bordeaux/20 selection:text-ink">

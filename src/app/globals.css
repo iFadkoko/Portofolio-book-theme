@@ -24,17 +24,20 @@
   --asset-manila-folder: url('/assets/components/resume-manila-folder.webp');
   --asset-contact-envelope: url('/assets/components/contact-envelope-letter.webp');
 
-  /* French Bossa Nova / Jazz editorial palette */
+  /* French Bossa Nova / Jazz editorial palette — deepened for WCAG AA/AAA readability */
   --color-parchment-light: #faf6ee;
   --color-parchment: #f5efe4;
   --color-parchment-aged: #eadec9;
-  --color-ink: #241b15;
-  --color-ink-soft: #3d2f26;
-  --color-ink-muted: #665344;
+  --color-ink: #1e1510;
+  --color-ink-soft: #2e2219;
+  --color-ink-muted: #4b3b2f;
+  --color-ink-faint: #675446;
   --color-bordeaux: #6b2737;
+  --color-bordeaux-deep: #521c29;
   --color-brass: #b08a4b;
-  --color-sage: #566853;
-  --color-espresso: #1d140e;
+  --color-brass-deep: #7a5c28;
+  --color-sage: #4a5d47;
+  --color-espresso: #1a110b;
 }
 
 @layer base {
@@ -60,7 +63,7 @@
   h2,
   h3 {
     font-family: var(--font-playfair), Georgia, serif;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.012em;
   }
 }
 
@@ -68,7 +71,7 @@
   .paper-cream {
     background-color: #f7f1e6;
     background-image:
-      linear-gradient(180deg, rgba(250, 246, 238, 0.55), rgba(245, 239, 228, 0.72)),
+      linear-gradient(180deg, rgba(250, 246, 238, 0.58), rgba(245, 239, 228, 0.74)),
       var(--paper-cream-cotton);
     background-size: cover;
     background-position: center;
@@ -77,7 +80,7 @@
   .paper-vintage {
     background-color: #efe3ce;
     background-image:
-      linear-gradient(180deg, rgba(245, 236, 220, 0.45), rgba(234, 222, 201, 0.62)),
+      linear-gradient(180deg, rgba(245, 236, 220, 0.48), rgba(234, 222, 201, 0.64)),
       var(--paper-vintage-aged);
     background-size: cover;
     background-position: center;
@@ -86,7 +89,7 @@
   .paper-grid {
     background-color: #f5efe4;
     background-image:
-      linear-gradient(180deg, rgba(250, 246, 238, 0.55), rgba(245, 239, 228, 0.65)),
+      linear-gradient(180deg, rgba(250, 246, 238, 0.58), rgba(245, 239, 228, 0.68)),
       var(--paper-grid-notebook);
     background-size: cover;
     background-position: center;
@@ -95,7 +98,7 @@
   .paper-kraft {
     background-color: #dec9a8;
     background-image:
-      linear-gradient(180deg, rgba(226, 206, 175, 0.35), rgba(212, 187, 149, 0.5)),
+      linear-gradient(180deg, rgba(226, 206, 175, 0.38), rgba(212, 187, 149, 0.52)),
       var(--paper-kraft-recycled);
     background-size: cover;
     background-position: center;
@@ -104,7 +107,7 @@
   .paper-linen {
     background-color: #f3ece0;
     background-image:
-      linear-gradient(180deg, rgba(248, 243, 234, 0.5), rgba(238, 229, 214, 0.68)),
+      linear-gradient(180deg, rgba(248, 243, 234, 0.52), rgba(238, 229, 214, 0.7)),
       var(--paper-linen-pressed);
     background-size: cover;
     background-position: center;
@@ -113,7 +116,7 @@
   .paper-watercolor {
     background-color: #f4ede1;
     background-image:
-      linear-gradient(180deg, rgba(250, 246, 238, 0.5), rgba(242, 234, 220, 0.68)),
+      linear-gradient(180deg, rgba(250, 246, 238, 0.52), rgba(242, 234, 220, 0.7)),
       var(--bg-watercolor-grain);
     background-size: cover;
     background-position: center;
@@ -122,7 +125,7 @@
   .paper-crumpled {
     background-color: #f2eadc;
     background-image:
-      linear-gradient(180deg, rgba(248, 242, 232, 0.48), rgba(236, 226, 208, 0.65)),
+      linear-gradient(180deg, rgba(248, 242, 232, 0.5), rgba(236, 226, 208, 0.66)),
       var(--bg-crumpled-folds);
     background-size: cover;
     background-position: center;
@@ -133,9 +136,9 @@
     background: linear-gradient(
       90deg,
       transparent 0%,
-      rgba(102, 83, 68, 0.35) 15%,
-      rgba(176, 138, 75, 0.65) 50%,
-      rgba(102, 83, 68, 0.35) 85%,
+      rgba(75, 59, 47, 0.32) 15%,
+      rgba(176, 138, 75, 0.7) 50%,
+      rgba(75, 59, 47, 0.32) 85%,
       transparent 100%
     );
   }
@@ -165,56 +168,254 @@
       inset -1px 0 0 rgba(250, 246, 238, 0.5);
   }
 
-  /* Transparent ink-on-3D-paper layer: lets the real lit 3D paper shine through while sharpening text contrast */
+  /* Transparent ink-on-3D-paper layer: warm readability veil letting lit 3D paper breathe */
   .book-ink-page {
     background: radial-gradient(
       ellipse at center,
-      rgba(252, 247, 236, 0.22) 0%,
-      rgba(252, 247, 236, 0.1) 70%,
-      rgba(252, 247, 236, 0) 100%
+      rgba(253, 249, 240, 0.34) 0%,
+      rgba(252, 247, 237, 0.18) 70%,
+      rgba(252, 247, 236, 0.04) 100%
     );
-    color: #221812;
+    color: var(--color-ink);
+    text-rendering: optimizeLegibility;
   }
 
-  /* Desktop & tablet canonical 390px typography tokens */
+  /* Desktop & tablet canonical 390px typography tokens — raised for effortless scan & contrast */
   .book-page-root {
-    --bk-hero: 30px;
-    --bk-h1: 22px;
-    --bk-h2: 14.5px;
-    --bk-body: 11.5px;
-    --bk-sub: 10.5px;
-    --bk-meta: 9.5px;
-    --bk-dropcap: 34px;
-    --bk-photo: 158px;
-    --bk-pad-x: 20px;
-    --bk-pad-y: 16px;
+    --bk-hero: 31px;
+    --bk-h1: 23.5px;
+    --bk-h2: 15.5px;
+    --bk-body: 13px;
+    --bk-sub: 12px;
+    --bk-meta: 11px;
+    --bk-dropcap: 38px;
+    --bk-photo: 144px;
+    --bk-pad-x: 18px;
+    --bk-pad-y: 14px;
   }
 
-  /* Native 1:1 crisp pocket-book tokens for compact landscape phones (e.g. Oppo F5 720x360) */
+  /* Native 1:1 crisp pocket-book tokens for compact landscape phones (e.g. 720x360) */
   .book-page-mobile {
-    --bk-hero: clamp(16px, 2.5vw, 20px);
-    --bk-h1: clamp(14.5px, 2.2vw, 17px);
-    --bk-h2: clamp(12px, 1.8vw, 14px);
-    --bk-body: clamp(10.5px, 1.55vw, 11.5px);
-    --bk-sub: clamp(9.5px, 1.4vw, 10.5px);
-    --bk-meta: clamp(8.5px, 1.2vw, 9.5px);
-    --bk-dropcap: clamp(22px, 3.4vw, 28px);
-    --bk-photo: clamp(76px, 12vw, 102px);
+    --bk-hero: clamp(17px, 2.7vw, 21px);
+    --bk-h1: clamp(15.5px, 2.4vw, 18.5px);
+    --bk-h2: clamp(12.5px, 1.9vw, 14.5px);
+    --bk-body: clamp(11.5px, 1.65vw, 12.5px);
+    --bk-sub: clamp(10.5px, 1.5vw, 11.5px);
+    --bk-meta: clamp(9.5px, 1.3vw, 10.5px);
+    --bk-dropcap: clamp(24px, 3.6vw, 30px);
+    --bk-photo: clamp(78px, 12vw, 102px);
     --bk-pad-x: 11px;
     --bk-pad-y: 8px;
   }
 
+  /* ==========================================================================
+   * 3D Book Tactile Paper & Physical Stationery Embellishments
+   * Consistent top-left warm studio lighting + multi-layered contact/ambient shadows
+   * ======================================================================== */
+
+  /* Layered archival index card resting gently on the 3D book page */
+  .paper-card-3d {
+    background: linear-gradient(
+      175deg,
+      rgba(253, 249, 241, 0.9) 0%,
+      rgba(247, 240, 227, 0.84) 100%
+    );
+    border: 1px solid rgba(75, 59, 47, 0.16);
+    box-shadow:
+      0 1px 1.5px rgba(29, 20, 14, 0.14),
+      0 4px 10px -2px rgba(29, 20, 14, 0.1),
+      0 10px 20px -6px rgba(29, 20, 14, 0.06),
+      inset 0 1px 0 rgba(255, 253, 248, 0.88);
+  }
+
+  .paper-card-3d-hover {
+    transition:
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 200ms ease;
+  }
+
+  .paper-card-3d-hover:hover {
+    transform: translateY(-1.5px);
+    border-color: rgba(107, 39, 55, 0.32);
+    box-shadow:
+      0 1.5px 2px rgba(29, 20, 14, 0.16),
+      0 7px 14px -3px rgba(29, 20, 14, 0.14),
+      0 14px 24px -8px rgba(29, 20, 14, 0.09),
+      inset 0 1px 0 rgba(255, 253, 248, 0.94);
+  }
+
+  /* Warm cream-manila archival dossier sheet (designed for kraft Experience pages) */
+  .paper-dossier-3d {
+    background: linear-gradient(
+      170deg,
+      rgba(254, 251, 244, 0.96) 0%,
+      rgba(247, 239, 224, 0.93) 100%
+    );
+    border: 1px solid rgba(133, 101, 48, 0.28);
+    box-shadow:
+      0 1px 2px rgba(29, 20, 14, 0.18),
+      0 6px 14px -3px rgba(29, 20, 14, 0.15),
+      0 14px 26px -8px rgba(29, 20, 14, 0.1),
+      inset 0 1px 0 rgba(255, 254, 250, 0.92);
+  }
+
+  /* Curled sticky note wrapper (outer element casts lifted underside curl shadow cleanly) */
+  .sticky-note-wrap {
+    position: relative;
+    isolation: isolate;
+    transform: rotate(-0.85deg);
+  }
+
+  .sticky-note-wrap::before {
+    content: '';
+    position: absolute;
+    right: 5px;
+    bottom: 2px;
+    width: 54%;
+    height: 13px;
+    background: rgba(29, 20, 14, 0.28);
+    filter: blur(4px);
+    transform: rotate(3.2deg);
+    transform-origin: bottom left;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .sticky-note-3d {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(158deg, #fef8df 0%, #f8ecc4 70%, #f2e0a8 100%);
+    border: 1px solid rgba(176, 138, 75, 0.34);
+    border-radius: 1px 1px 16px 1px / 1px 1px 5px 1px;
+    box-shadow:
+      0 1px 1.5px rgba(29, 20, 14, 0.14),
+      0 4px 10px -3px rgba(29, 20, 14, 0.12),
+      inset 0 8px 10px -8px rgba(176, 138, 75, 0.24),
+      inset 0 1px 0 rgba(255, 254, 246, 0.85);
+  }
+
+  .sticky-note-3d::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 14px;
+    height: 14px;
+    background: linear-gradient(
+      315deg,
+      rgba(229, 211, 158, 0.96) 0%,
+      rgba(253, 246, 216, 0.98) 46%,
+      rgba(145, 112, 54, 0.25) 50%,
+      transparent 53%
+    );
+    pointer-events: none;
+  }
+
+  /* 3D mounted studio Pas Photo frame */
+  .pas-photo-frame-3d {
+    background: linear-gradient(165deg, #fdfbf6 0%, #f5efe2 100%);
+    border: 1px solid rgba(75, 59, 47, 0.22);
+    box-shadow:
+      0 1.5px 2px rgba(29, 20, 14, 0.2),
+      0 7px 16px -4px rgba(29, 20, 14, 0.22),
+      0 16px 28px -10px rgba(29, 20, 14, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    transform: rotate(0.65deg);
+  }
+
+  /* Translucent textured washi tape strip */
+  .washi-tape {
+    background-color: rgba(224, 202, 156, 0.64);
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 252, 245, 0.3) 0px,
+      rgba(255, 252, 245, 0.3) 3px,
+      transparent 3px,
+      transparent 7px
+    );
+    border-left: 1px dashed rgba(122, 92, 40, 0.38);
+    border-right: 1px dashed rgba(122, 92, 40, 0.38);
+    box-shadow:
+      0 1px 2.5px rgba(29, 20, 14, 0.16),
+      inset 0 0 4px rgba(255, 252, 244, 0.5);
+    backdrop-filter: blur(0.5px);
+  }
+
+  /* Vintage dark-leatherette triangular photo mounting corners */
+  .photo-corner-tl {
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    background: linear-gradient(135deg, #3c2a20 0%, #241812 100%);
+    filter: drop-shadow(0.5px 1px 1px rgba(29, 20, 14, 0.32));
+  }
+
+  .photo-corner-tr {
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+    background: linear-gradient(225deg, #3c2a20 0%, #241812 100%);
+    filter: drop-shadow(-0.5px 1px 1px rgba(29, 20, 14, 0.32));
+  }
+
+  .photo-corner-bl {
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+    background: linear-gradient(45deg, #3c2a20 0%, #241812 100%);
+    filter: drop-shadow(0.5px -0.5px 1px rgba(29, 20, 14, 0.28));
+  }
+
+  .photo-corner-br {
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
+    background: linear-gradient(315deg, #3c2a20 0%, #241812 100%);
+    filter: drop-shadow(-0.5px -0.5px 1px rgba(29, 20, 14, 0.28));
+  }
+
+  /* Archival rubber stamp badge */
+  .ink-stamp {
+    border: 1.5px solid rgba(107, 39, 55, 0.65);
+    box-shadow: inset 0 0 0 1px rgba(107, 39, 55, 0.16);
+    background-color: rgba(107, 39, 55, 0.05);
+  }
+
+  /* Tactile elevated editorial primary button (bordeaux ink with brass bevel) */
+  .tactile-btn-bordeaux {
+    background: linear-gradient(180deg, #7a2e40 0%, #5e202f 100%);
+    color: #faf6ee;
+    border: 1px solid rgba(77, 26, 38, 0.9);
+    box-shadow:
+      0 1px 1px rgba(29, 20, 14, 0.24),
+      0 3px 8px -1px rgba(77, 26, 38, 0.34),
+      inset 0 1px 0 rgba(255, 232, 214, 0.28);
+    transition:
+      transform 160ms ease,
+      box-shadow 160ms ease,
+      background 160ms ease;
+  }
+
+  .tactile-btn-bordeaux:hover {
+    background: linear-gradient(180deg, #873448 0%, #682334 100%);
+    transform: translateY(-1px);
+    box-shadow:
+      0 1.5px 2px rgba(29, 20, 14, 0.28),
+      0 6px 12px -2px rgba(77, 26, 38, 0.4),
+      inset 0 1px 0 rgba(255, 238, 224, 0.34);
+  }
+
+  .tactile-btn-bordeaux:active {
+    transform: translateY(0.5px);
+    box-shadow:
+      0 1px 2px rgba(29, 20, 14, 0.26),
+      inset 0 1px 2px rgba(29, 20, 14, 0.25);
+  }
+
   /* Soft elliptical mask so raster illustrations dissolve cleanly into the 3D cream paper */
   .book-img-feather {
-    filter: sepia(0.16) contrast(0.96) brightness(0.99);
+    filter: sepia(0.14) contrast(0.98) brightness(0.99);
     -webkit-mask-image: radial-gradient(
-      ellipse 74% 74% at 50% 50%,
-      #000 52%,
+      ellipse 76% 76% at 50% 50%,
+      #000 54%,
       transparent 100%
     );
     mask-image: radial-gradient(
-      ellipse 74% 74% at 50% 50%,
-      #000 52%,
+      ellipse 76% 76% at 50% 50%,
+      #000 54%,
       transparent 100%
     );
   }
@@ -268,10 +469,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(102, 83, 68, 0.38);
+  background: rgba(75, 59, 47, 0.42);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(107, 39, 55, 0.6);
+  background: rgba(107, 39, 55, 0.65);
 }

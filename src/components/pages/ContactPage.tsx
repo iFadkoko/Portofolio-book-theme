@@ -46,7 +46,7 @@ function SocialPlatformIcon({ icon }: { icon: SocialIconKey }) {
 }
 
 /**
- * Page 6 (Left / Verso) — Softly feathered wax-seal envelope, readable email & underlined letter form.
+ * Page 6 (Left / Verso) — Elevated stationery card with wax-seal envelope & underlined letter form.
  */
 export function ContactLeftPage({ data, pageMeta }: ContactLeftPageProps) {
   const [copied, setCopied] = useState(false);
@@ -95,59 +95,60 @@ export function ContactLeftPage({ data, pageMeta }: ContactLeftPageProps) {
           description={data.headline}
         />
 
-        <div className="flex items-center gap-2 border-b border-ink/12 pb-2">
-          <div className="relative h-11 w-12 shrink-0 overflow-hidden">
+        {/* Layered correspondence card */}
+        <div className="paper-card-3d flex items-center gap-2.5 rounded-[3px] px-2.5 py-2">
+          <div className="relative h-12 w-14 shrink-0 overflow-hidden">
             <Image
               src={data.envelopeAssetPath}
               alt="Wax-sealed cotton envelope"
               fill
               sizes="64px"
-              className="book-img-feather object-contain scale-125"
+              className="book-img-feather scale-125 object-contain"
             />
           </div>
 
           <div className="min-w-0 space-y-0.5">
-            <p className="truncate font-display text-[length:var(--bk-sub)] font-bold text-ink">
+            <p className="truncate font-display text-[length:var(--bk-body)] font-bold text-[#1e1510]">
               {data.email}
             </p>
-            <div className="flex items-center gap-2.5 text-[length:var(--bk-meta)]">
+            <div className="flex items-center gap-3 text-[length:var(--bk-meta)]">
               <a
                 href={`mailto:${data.email}`}
-                className="whitespace-nowrap border-b border-bordeaux/50 pb-0.5 font-serif italic text-bordeaux hover:text-bordeaux-dark"
+                className="whitespace-nowrap border-b border-bordeaux/55 pb-0.5 font-sans font-semibold text-bordeaux hover:text-bordeaux-dark"
               >
                 Kirim Email
               </a>
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1 whitespace-nowrap font-sans uppercase tracking-wider text-ink-muted hover:text-ink"
+                className="inline-flex items-center gap-1 whitespace-nowrap font-sans font-semibold uppercase tracking-wider text-[#4b3b2f] hover:text-[#1e1510]"
               >
                 {copied ? (
                   <>
-                    <Check className="h-2.5 w-2.5 text-sage-dark" />
+                    <Check className="h-3 w-3 text-sage-dark" />
                     Disalin
                   </>
                 ) : (
                   <>
-                    <Copy className="h-2.5 w-2.5" />
+                    <Copy className="h-3 w-3" />
                     Salin
                   </>
                 )}
               </button>
             </div>
-            <p className="truncate font-sans text-[length:var(--bk-meta)] text-ink-muted">
+            <p className="truncate font-sans text-[length:var(--bk-meta)] font-medium text-[#4b3b2f]">
               {data.location} · {data.timezone}
             </p>
           </div>
         </div>
       </div>
 
-      <form onSubmit={handleComposeSubmit} className="space-y-1.5">
-        <p className="font-serif italic text-[length:var(--bk-sub)] text-bordeaux">
+      <form onSubmit={handleComposeSubmit} className="space-y-2">
+        <p className="font-serif text-[length:var(--bk-body)] font-semibold italic text-bordeaux">
           Tulis pesan singkat
         </p>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2.5">
           <input
             id="postcard-name"
             type="text"
@@ -155,7 +156,7 @@ export function ContactLeftPage({ data, pageMeta }: ContactLeftPageProps) {
             value={senderName}
             onChange={(e) => setSenderName(e.target.value)}
             placeholder="Nama Anda"
-            className="w-full border-b border-ink/25 bg-transparent py-1 text-[length:var(--bk-sub)] text-ink placeholder:text-ink-faint focus:border-bordeaux focus:outline-none"
+            className="w-full border-b border-ink/35 bg-transparent py-1 font-sans text-[length:var(--bk-sub)] text-[#1e1510] placeholder:text-[#675446] focus:border-bordeaux focus:outline-none"
           />
           <input
             id="postcard-subject"
@@ -164,7 +165,7 @@ export function ContactLeftPage({ data, pageMeta }: ContactLeftPageProps) {
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             placeholder="Subjek"
-            className="w-full border-b border-ink/25 bg-transparent py-1 text-[length:var(--bk-sub)] text-ink placeholder:text-ink-faint focus:border-bordeaux focus:outline-none"
+            className="w-full border-b border-ink/35 bg-transparent py-1 font-sans text-[length:var(--bk-sub)] text-[#1e1510] placeholder:text-[#675446] focus:border-bordeaux focus:outline-none"
           />
         </div>
 
@@ -175,14 +176,14 @@ export function ContactLeftPage({ data, pageMeta }: ContactLeftPageProps) {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Isi pesan Anda…"
-          className="w-full resize-none border-b border-ink/25 bg-transparent py-1 text-[length:var(--bk-sub)] text-ink placeholder:text-ink-faint focus:border-bordeaux focus:outline-none"
+          className="w-full resize-none border-b border-ink/35 bg-transparent py-1 font-sans text-[length:var(--bk-sub)] leading-relaxed text-[#1e1510] placeholder:text-[#675446] focus:border-bordeaux focus:outline-none"
         />
 
         <button
           type="submit"
-          className="inline-flex items-center gap-1 whitespace-nowrap rounded-sm bg-bordeaux px-3 py-1.5 font-sans text-[length:var(--bk-meta)] font-medium uppercase tracking-wider text-parchment-50 transition hover:bg-bordeaux-dark"
+          className="tactile-btn-bordeaux inline-flex items-center gap-1.5 whitespace-nowrap rounded-[3px] px-3 py-1.5 font-sans text-[length:var(--bk-meta)] font-semibold uppercase tracking-wider"
         >
-          <Send className="h-2.5 w-2.5" />
+          <Send className="h-3 w-3" />
           <span>Buka Draf Email</span>
         </button>
       </form>
@@ -191,7 +192,7 @@ export function ContactLeftPage({ data, pageMeta }: ContactLeftPageProps) {
 }
 
 /**
- * Page 6 (Right / Recto) — Clean hairline-ruled social directory & closing colophon.
+ * Page 6 (Right / Recto) — Elevated archival social directory & closing colophon.
  */
 export function ContactRightPage({ data }: ContactRightPageProps) {
   return (
@@ -199,12 +200,18 @@ export function ContactRightPage({ data }: ContactRightPageProps) {
       aria-label="Social media and channels"
       className="flex h-full flex-col justify-between gap-2.5"
     >
-      <div className="space-y-1.5">
-        <h2 className="border-b border-ink/15 pb-1 font-sans text-[length:var(--bk-meta)] font-semibold uppercase tracking-[0.18em] text-bordeaux">
-          Réseaux Sociaux
-        </h2>
+      <div className="space-y-2">
+        <div className="flex items-center gap-2">
+          <h2 className="font-sans text-[length:var(--bk-meta)] font-bold uppercase tracking-[0.16em] text-bordeaux">
+            Réseaux Sociaux
+          </h2>
+          <span
+            aria-hidden="true"
+            className="h-px flex-1 bg-gradient-to-r from-brass/55 to-transparent"
+          />
+        </div>
 
-        <ul className="divide-y divide-ink/12">
+        <ul className="paper-card-3d divide-y divide-ink/15 rounded-[3px] px-2.5 py-1">
           {data.socials.map((social) => {
             const isMailto = social.url.startsWith('mailto:');
             return (
@@ -213,23 +220,23 @@ export function ContactRightPage({ data }: ContactRightPageProps) {
                   href={social.url}
                   target={isMailto ? undefined : '_blank'}
                   rel={isMailto ? undefined : 'noopener noreferrer'}
-                  className="group flex items-center justify-between gap-2 py-1.5 transition"
+                  className="group flex items-center justify-between gap-2 rounded-[2px] px-1 py-2 transition hover:bg-parchment-200/45"
                 >
-                  <div className="flex min-w-0 items-center gap-2">
-                    <span className="shrink-0 text-bordeaux">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-bordeaux/25 bg-[#fbf6ec] text-bordeaux shadow-[0_1px_2px_rgba(29,20,14,0.12)] transition group-hover:border-bordeaux/60 group-hover:bg-bordeaux group-hover:text-[#faf6ee]">
                       <SocialPlatformIcon icon={social.icon} />
                     </span>
                     <div className="min-w-0 leading-tight">
-                      <p className="font-display text-[length:var(--bk-body)] font-bold text-ink transition-colors group-hover:text-bordeaux">
+                      <p className="font-display text-[length:var(--bk-body)] font-bold text-[#1e1510] transition-colors group-hover:text-bordeaux">
                         {social.platform}
                       </p>
-                      <p className="truncate font-mono text-[length:var(--bk-meta)] text-ink-muted">
+                      <p className="truncate font-mono text-[length:var(--bk-meta)] font-medium text-[#4b3b2f]">
                         {social.handle}
                       </p>
                     </div>
                   </div>
 
-                  <ArrowUpRight className="h-3 w-3 shrink-0 text-ink-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-bordeaux" />
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#5c493b] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-bordeaux" />
                 </a>
               </li>
             );
@@ -237,11 +244,11 @@ export function ContactRightPage({ data }: ContactRightPageProps) {
         </ul>
       </div>
 
-      <div className="border-t border-ink/12 pt-2 text-center">
-        <p className="font-serif text-[length:var(--bk-meta)] tracking-[0.26em] text-brass-dark">
+      <div className="border-t border-ink/15 pt-2 text-center">
+        <p className="font-serif text-[length:var(--bk-sub)] font-semibold tracking-[0.26em] text-brass-dark">
           — ✦ —
         </p>
-        <p className="mt-0.5 font-serif italic text-[length:var(--bk-sub)] text-ink-soft">
+        <p className="mt-0.5 font-serif text-[length:var(--bk-sub)] font-semibold italic text-[#35271d]">
           Merci d&rsquo;avoir parcouru ce volume.
         </p>
       </div>
